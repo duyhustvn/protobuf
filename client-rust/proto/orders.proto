@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package orders;
+
+message OrderRequest { int32 order_id = 1; }
+
+message OrderResponse {
+  string status = 1;
+  string estimated_delivery = 2;
+}
+
+// Định nghĩa Service
+service OrderService {
+  // Một hàm (RPC) nhận vào OrderRequest và trả về OrderResponse
+  rpc GetOrderStatus(OrderRequest) returns (OrderResponse);
+}
